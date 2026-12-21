@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>App Package Inspector</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./ui.js"></script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="./"><img src="./logo.svg" alt="" width="36" height="36">App Package Inspector</a>
+    <span class="local"><i data-icon="LockKeyhole"></i>On-device only</span>
+    <button class="help" id="help"><i data-icon="CircleHelp"></i>How it works</button>
+  </nav></header>
+  <main>
+    <input type="file" id="picker" accept=".apk,.ipa,.exe,.msi,.dmg,.pkg" hidden>
+    <section id="start">
+      <div class="intro">
+        <div><h1>Inspect an app package</h1>
+          <p>Check file details, permissions and fingerprints before you install.</p></div>
+        <button class="secondary" id="demo"><i data-icon="Play"></i>Try demo</button>
+      </div>
+      <div id="drop">
+        <img src="./package.svg" alt="" class="art" draggable="false">
+        <h2>Drop your file here</h2>
+        <p>APK, IPA, EXE, MSI, DMG or PKG <span>·</span> Up&nbsp;to&nbsp;128&nbsp;MiB</p>
+        <button class="primary choose"><i data-icon="FolderOpen"></i>Choose file</button>
+      </div>
+      <p class="privacy"><i data-icon="ShieldCheck"></i>Files stay in your browser. Nothing is uploaded, installed or run.</p>
+    </section>
+    <section id="busy" hidden>
+      <div class="spinner"></div><h2 id="progress" role="status"></h2>
+      <button class="secondary" id="cancel">Cancel</button>
+    </section>
+    <section id="report" hidden>
+      <div class="intro">
+        <div><h1 tabindex="-1" id="resultTitle">Inspection report</h1><p id="summary"></p></div>
+        <button id="clear" class="secondary"><i data-icon="ArrowLeft"></i>Start over</button>
+      </div>
+      <div id="feedback" role="alert"></div>
+      <div id="results" class="grid">
+        <article class="panel">
+          <h2><i data-icon="FileBox"></i>File details</h2>
+          <dl id="facts"></dl>
+          <div id="declarations" hidden><h3 id="itemsTitle"></h3><p id="itemsInfo" class="sub"></p><ul id="items"></ul></div>
+        </article>
+        <article class="panel">
+          <h2><i data-icon="Fingerprint"></i>SHA-256 fingerprint</h2>
+          <div class="digest"><code id="digest"></code><button id="copy" aria-label="Copy SHA-256" title="Copy SHA-256"><i data-icon="Copy"></i></button></div>
+          <div id="copied" role="status"></div>
+          <label for="official">Compare an official SHA-256</label>
+          <p class="sub" id="tip">Use a hash published separately by a source you trust.</p>
+          <textarea id="official" rows="2" placeholder="Paste the 64-character hash" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="tip"></textarea>
+          <div id="comparison" role="status"></div>
+          <div class="limits"><h3><i data-icon="Info"></i>Incomplete checks</h3>
+            <p>Platform signatures and publisher identity were not checked. This report cannot detect malware or data leaks.</p>
+          </div>
+        </article>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="otherDemo"></button>
+        <button class="primary choose"><i data-icon="FolderOpen"></i>Choose another file</button>
+      </div>
+    </section>
+    <section class="matrix">
+      <h2>Format support</h2>
+      <div class="table"><table>
+        <thead><tr><th>Format</th><th>Platform</th><th>Available checks</th><th>Coverage</th></tr></thead>
+        <tbody id="formats"></tbody>
+      </table></div>
+    </section>
+    <footer><i data-icon="Info"></i><span>Static inspection only. This tool can’t verify publisher signatures or determine whether an app is safe to install.</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="line"><h2 id="guideTitle">How it works</h2><button aria-label="Close" id="close"><i data-icon="X"></i></button></div>
+    <h3>1. Choose a downloaded file</h3>
+    <p>A browser worker reads one file locally. It checks the contents, even when the filename is misleading. We never run, install, mount or upload the package.</p>
+    <h3>2. Review the available details</h3>
+    <p>Format detection can be incomplete. Only supported metadata is read, with a 128 MiB file limit and 1 MiB expanded metadata limit. No installer is unpacked to disk.</p>
+    <h3>3. Compare the fingerprint</h3>
+    <p>Paste a SHA-256 from an independently trusted official source for the same download. A match indicates matching file contents. It cannot prove publisher identity, verify a signature or predict behavior.</p>
+    <p class="sub">No accounts, scan history or telemetry. Start over to clear the report.</p>
+  </dialog>
+</body>
+</html>
